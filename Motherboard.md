@@ -1,2 +1,2 @@
-![](images/Motherboard.png)
-![](images/motherboard.jpg)
+![](./images/Motherboard.png)
+![](./images/motherboard.jpg)
