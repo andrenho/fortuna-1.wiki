@@ -1,7 +1,7 @@
 ### Schematic
-![Schematic](/images/Motherboard.png)
+![Schematic](./images/Motherboard.png)
 
 ### Board
-![Photo](/images/motherboard.jpg)
+![Photo](./images/motherboard.jpg)
 
 ### Pinout
