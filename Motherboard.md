@@ -1,1 +1,2 @@
-Welcome to the fortuna-1 wiki!
+![](images/Motherboard.png)
+![](images/motherboard.jpg)
