@@ -1,3 +1,5 @@
+This board simply connect the pins in all boards, and also connects user controls (reset button, debug switch, etc).
+
 ### Schematic
 ![Schematic](./images/Motherboard.png)
 
