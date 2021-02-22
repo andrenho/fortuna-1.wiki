@@ -1,1 +1,7 @@
-Welcome to the fortuna-1 wiki!
+### Schematic
+![Schematic](/images/Motherboard.png)
+
+### Board
+![Photo](/images/motherboard.jpg)
+
+### Pinout
