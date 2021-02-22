@@ -1,2 +1,2 @@
-![Schematic](./images/Motherboard.png)
-![Photo](./images/motherboard.jpg)
+![Schematic](/images/Motherboard.png)
+![Photo](/images/motherboard.jpg)
