@@ -27,6 +27,8 @@ The **Reply** message has the following format:
 |[Checksum](https://en.wikipedia.org/wiki/Fletcher%27s_checksum)|2 bytes|
 |Reply over (`0xfe`)|1 byte|
 
+The same serial interface can be used to interact manually with the controller via a terminal. If instead of the byte `0xf0` the controller receives any starting byte which is a valid character, it will interact with the user via the terminal until the end of the command.
+
 ## Communication between Controlller and DMA (via SPI)
 
 To be written.
