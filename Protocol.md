@@ -1,6 +1,9 @@
 ## Communication between PC debugger and Controller (via Serial)
 
-To be written.
+Communication between PC debugger and controller happens via USB, where a FTDI
+board translates the message to the microcontroller serial port (RX/TX).
+
+The protocol used on top of the 
 
 ## Communication between Controlller and DMA (via SPI)
 
