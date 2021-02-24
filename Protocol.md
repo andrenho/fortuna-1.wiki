@@ -3,7 +3,21 @@
 Communication between PC debugger and controller happens via USB, where a FTDI
 board translates the message to the microcontroller serial port (RX/TX).
 
-The protocol used on top of the 
+The protocol used on is based on [protobuf](https://developers.google.com/protocol-buffers). The library [nanopb](https://jpa.kapsi.fi/nanopb/) is used to encode/decode messages on the microcontroller side.
+
+The communication is always started by the PC debugger, which sends a **Request** message and receives a **Reply** message from the microcontroller.
+
+The **Request** message has the following format:
+
+|Data|Size|
+|-|-|
+|Follows protobuf request (`0xf0`)|1 byte|
+|Message size|2 bytes|
+|[Protobuf encoded Request](https://github.com/andrenho/fortuna-1/blob/master/common/messages.proto)|defined at runtime|
+|[Checksum](https://en.wikipedia.org/wiki/Fletcher%27s_checksum)|2 bytes|
+|Request over (`0xfd`)|1 byte|
+
+
 
 ## Communication between Controlller and DMA (via SPI)
 
