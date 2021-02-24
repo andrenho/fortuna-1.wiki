@@ -13,11 +13,19 @@ The **Request** message has the following format:
 |-|-|
 |Follows protobuf request (`0xf0`)|1 byte|
 |Message size|2 bytes|
-|[Protobuf encoded Request](https://github.com/andrenho/fortuna-1/blob/master/common/messages.proto)|defined at runtime|
+|[Protobuf encoded Request](https://github.com/andrenho/fortuna-1/blob/master/common/messages.proto)|variable|
 |[Checksum](https://en.wikipedia.org/wiki/Fletcher%27s_checksum)|2 bytes|
 |Request over (`0xfd`)|1 byte|
 
+The **Reply** message has the following format:
 
+|Data|Size|
+|-|-|
+|Follows protobuf reply (`0xf1`) or [error](https://github.com/andrenho/fortuna-1/blob/master/common/protocol.h)|1 byte|
+|Message size|2 bytes|
+|[Protobuf encoded Response](https://github.com/andrenho/fortuna-1/blob/master/common/messages.proto)|variable|
+|[Checksum](https://en.wikipedia.org/wiki/Fletcher%27s_checksum)|2 bytes|
+|Reply over (`0xfe`)|1 byte|
 
 ## Communication between Controlller and DMA (via SPI)
 
