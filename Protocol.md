@@ -40,8 +40,8 @@ The commands are the following:
 |Request|Response|
 |-|-|
 |`0x1`: acknowledgement|String "Hello" (5 bytes)|
-|`0x2`: read memory byte, address (2 bytes)|1 byte read|
-|`0x3`: write memory byte, address (2 bytes), 1 byte to write|`0xf0`: ok|
+|`0x2`: read memory byte, address (2 bytes)|byte read (1 byte)|
+|`0x3`: write memory byte, address (2 bytes), 1 byte to write|the byte written (1 byte)|
 |`0x4`: read memory block, address (2 bytes), size (2 bytes)|all bytes..., checksum (2 bytes)|
 |`0x5`: write memory block, address (2 bytes), size (2 bytes), all bytes...|checksum (2 bytes)|
 
