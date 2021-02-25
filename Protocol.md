@@ -33,7 +33,17 @@ The same serial interface can be used to interact manually with the controller v
 
 ## Communication between Controlller and DMA (via SPI)
 
-To be written.
+Communication between Controller and DMA happens through SPI, using `DMA_CS` as active line.
+
+The commands are the following:
+
+|Request|Response|
+|-|-|
+|`0x1`: acknowledgement|String "Hello" (5 bytes)|
+|`0x2`: read memory byte, address (2 bytes)|1 byte read|
+|`0x3`: write memory byte, address (2 bytes), 1 byte to write|`0xf0`: ok|
+|`0x4`: read memory block, address (2 bytes), size (2 bytes)|all bytes..., checksum (2 bytes)|
+|`0x5`: write memory block, address (2 bytes), size (2 bytes), all bytes...|checksum (2 bytes)|
 
 ## Communication between Controller and I/O board (via SPI)
 
