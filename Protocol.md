@@ -39,7 +39,7 @@ The commands are the following:
 
 |Request|Response|
 |-|-|
-|`0x1`: acknowledgement|String "Hello" (5 bytes)|
+|`0x1`: acknowledgement|String "`Hello\0`" (6 bytes)|
 |`0x2`: read memory byte, address (2 bytes)|byte read (1 byte)|
 |`0x3`: write memory byte, address (2 bytes), 1 byte to write|the byte written (1 byte)|
 |`0x4`: read memory block, address (2 bytes), size (2 bytes)|all bytes..., checksum (2 bytes)|
