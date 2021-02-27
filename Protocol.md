@@ -47,6 +47,8 @@ The commands are the following:
 |`0x6`: read from data bus|byte read(1 byte)|
 |`0x7`: write to data bus, 1 byte to write|same byte (1 byte)|
 
+An invalid command will respond with `0xFE`.
+
 ## Communication between Controller and I/O board (via SPI)
 
 Not created yet.
