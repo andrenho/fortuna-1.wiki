@@ -52,3 +52,17 @@ An invalid command will respond with `0xFE`.
 ## Communication between Controller and I/O board (via SPI)
 
 Not created yet.
+
+## Test protocol
+
+1. Test DMA IC
+  1. Connect FTDI card to controller DMA serial output
+  2. Uncomment [this line](https://github.com/andrenho/fortuna-1/blob/d728169923921294a5d35f975b2d0bf4be9fc469/firmware/dma/Makefile#L10) on DMA `Makefile`
+  3. `make clean upload`
+  4. Restart the DMA with the terminal connected to the serial. A list of test should appear on the terminal.
+
+2. Test Controller IC
+  1. Connect the USB cable to the serial port of the controller.
+  2. Connect to it using the terminal
+  3. Press 'T' - it should run a list of tests
+    1. If the controller responds with "Syntax error", recompile and reupload the controller firmware setting `-DENABLE_TESTS` in the compiler flags.
