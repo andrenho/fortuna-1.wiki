@@ -1,3 +1,7 @@
+## System architecture
+
+![System architecture](https://raw.githubusercontent.com/andrenho/fortuna-1/master/doc/architecture.png)
+
 ## Communication between PC debugger and Controller (via Serial)
 
 Communication between PC debugger and controller happens via USB, where a FTDI
