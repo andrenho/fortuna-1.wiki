@@ -13,21 +13,11 @@ The same serial interface can be used to interact manually with the controller v
 
 ## Communication between Controlller and DMA (via SPI)
 
-Communication between Controller and DMA happens through SPI, using `DMA_CS` as active line.
+Communication between Controller and DMA happens through SPI, using `DMA_CS` as active line. The DMA uses the `DMA_RDY` line to signal to the controller that the operation is completed.
 
-The commands are the following:
+The protocol is the following:
 
-|Request|Response|
-|-|-|
-|`0x1`: acknowledgement|String "`Hello\0`" (6 bytes)|
-|`0x2`: read memory byte, address (2 bytes)|byte read (1 byte)|
-|`0x3`: write memory byte, address (2 bytes), 1 byte to write|the byte written (1 byte)|
-|`0x4`: read memory block, address (2 bytes), size (2 bytes)|all bytes..., checksum (2 bytes)|
-|`0x5`: write memory block, address (2 bytes), size (2 bytes), all bytes...|checksum (2 bytes)|
-|`0x6`: read from data bus|byte read(1 byte)|
-|`0x7`: write to data bus, 1 byte to write|same byte (1 byte)|
-
-An invalid command will respond with `0xFE`.
+![Controller protocol](./images/protocol_dma.jpg)
 
 ## Communication between Controller and I/O board (via SPI)
 
