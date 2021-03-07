@@ -2,6 +2,21 @@
 
 ![System architecture](https://raw.githubusercontent.com/andrenho/fortuna-1/master/doc/architecture.png)
 
+A debugger can be connected to the **fortuna-1** computer via a USB cable.
+
+The debugger on the PC side is made of the following modules:
+
+* **debugger**: a GUI application that shows everything that is happening inside **fortuna-1**
+* **libfortuna1**: the library that manages the communication between the GUI and the computer. It also contains an emulator that allows the GUI to be used without the real hardware
+* **libf1comm**: library responsible for serializing/deserializing messages between the PC and the controller.
+
+The hardware contains the following modules:
+
+* **FTDI**: a ready-made board that translates from USB to UART
+* **Controller**: a microcontroller that controls the Z80, serves as a bridge between the Z80 and the other I/O peripherals, and allow for debugging via the external debugger
+* **DMA**: a microcontroller that provides communication with the RAM
+* **Terminal Card**: a still unfinished card that provides output via VGA and allows a physical USB keyboard to be connected.
+
 ## Communication between PC debugger and Controller (via Serial)
 
 Communication between PC debugger and controller happens via USB, where a FTDI
