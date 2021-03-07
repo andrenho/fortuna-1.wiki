@@ -3,33 +3,13 @@
 Communication between PC debugger and controller happens via USB, where a FTDI
 board translates the message to the microcontroller serial port (RX/TX).
 
-The protocol used on is based on [protobuf](https://developers.google.com/protocol-buffers). The library [nanopb](https://jpa.kapsi.fi/nanopb/) is used to encode/decode messages on the microcontroller side.
-
 The communication is always started by the PC debugger, which sends a **Request** message and receives a **Reply** message from the microcontroller.
 
-The **Request** message has the following format:
+The messages have the following format:
 
-|Data|Size|
-|-|-|
-|Follows protobuf request (`0xf0`)|1 byte|
-|Message size|2 bytes|
-|[Protobuf encoded Request](https://github.com/andrenho/fortuna-1/blob/master/common/messages.proto)|variable|
-|[Checksum](https://en.wikipedia.org/wiki/Fletcher%27s_checksum)|2 bytes|
-|Request over (`0xfd`)|1 byte|
+![Controller protocol](./images/protocol_ctrl.jpg)
 
-The **Reply** message has the following format:
-
-|Data|Size|
-|-|-|
-|Follows protobuf reply (`0xf1`) or [error](https://github.com/andrenho/fortuna-1/blob/master/common/protocol.h)|1 byte|
-|Message size|2 bytes|
-|[Protobuf encoded Response](https://github.com/andrenho/fortuna-1/blob/master/common/messages.proto)|variable|
-|[Checksum](https://en.wikipedia.org/wiki/Fletcher%27s_checksum)|2 bytes|
-|Reply over (`0xfe`)|1 byte|
-
-If the character `0xf2` is sent as reply instead of `0xf1`, a null-terminated string read from the controller and print on the console by the debugger. This is meant to print debugging information from the controller. Immediately after the end-of-string null byte is received, the debugger continues waiting for the `0xf1` byte representing the expected reply. Multiple debug messages can be print in one single message exchange.
-
-The same serial interface can be used to interact manually with the controller via a terminal. If instead of the byte `0xf0` the controller receives any starting byte which is a valid character, it will interact with the user via the terminal until the end of the command.
+The same serial interface can be used to interact manually with the controller via a terminal. If the controller receives any starting byte which is a valid character (that is, `< 0x7f`), it will interact with the user via the terminal until the end of the command.
 
 ## Communication between Controlller and DMA (via SPI)
 
