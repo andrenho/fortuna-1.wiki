@@ -19,7 +19,7 @@ Printing text to screen is accomplished by writing the byte to be written to I/O
 include fortuna1.z80   ; contains hardware definitions
 
 ld  a, 'H'
-out TERMINAL, a        ; TERMINAL = 0x1
+out (TERMINAL), a        ; TERMINAL = 0x1
 ```
 
 The screen is treated as a terminal - the character is printed in the current cursor location, and the cursor is then moved forward.
