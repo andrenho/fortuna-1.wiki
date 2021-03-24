@@ -3,7 +3,7 @@
 **Fortuna-1** is a computer in a level similar to Commodore 64 or MSX. The specifications are:
 
 * CPU: Z80 running at 6 Mhz
-* Memory: 64 bytes
+* Memory: 64 KBytes
 * Storage: SD card
 * Video: VGA
 
