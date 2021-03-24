@@ -20,18 +20,44 @@ im 0
 ei
 ```
 
-## Terminal output
+## Terminal output (video text out)
 
 Printing text to screen is accomplished by writing the byte to be written to I/O port `0x1`. For example, the following code prints the character 'H' in the screen.
 
 ```Assembly
-include fortuna1.z80   ; contains hardware definitions
+include fortuna1.z80     ; contains hardware definitions
 
 ld  a, 'H'
 out (TERMINAL), a        ; TERMINAL = 0x1
 ```
 
 The screen is treated as a terminal - the character is printed in the current cursor location, and the cursor is then moved forward.
+
+## Terminal input (keyboard)
+
+If the interrupts are activated, any keypresses will fire an interrupt and place the Z80 on the address `0x8` - this is the position where the keyboard handling routine should be written.
+
+The last key pressed can be read from the terminal management unit by reading from the I/O port `0x1`.
+
+This is an example code that intercepts a keyboard interrupt and places the last pressed key in the register `A`.
+
+```Assembly
+    include fortuna1.z80     ; contains hardware definitions
+
+    im  0                    ; activate interrupts
+    ei
+    jp  skip_interrupt_routine
+
+    org INTERRUPT_ROUTINE    ; interrupt routine in 0x8
+    di                       ; disable interrupts
+    in  a, (TERMINAL)        ; place last pressed key in `A`
+    ; do something with the key that was loaded...
+    ei                       ; re-enable interrupts
+    reti
+
+skip_interrupt_routine:
+    ; rest of the code...
+```
 
 ## SD card I/O
 
