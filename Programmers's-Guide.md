@@ -11,7 +11,16 @@
 
 At startup, the computer will load the first 512 bytes of the SDCard and place them at position `0x0` of RAM.
 
-## Terminal I/O
+## Interrupts
+
+Fortuna-1 uses the [Z80 interrupt mode 0](https://z80journal.wordpress.com/2015/04/15/z80-interrupts/). This means that any interrupts will be redirected to an interrupt handling routine, which the location is dependent on the device. Interrupts can be activated with the following code:
+
+```Assembly
+im 0
+ei
+```
+
+## Terminal output
 
 Printing text to screen is accomplished by writing the byte to be written to I/O port `0x1`. For example, the following code prints the character 'H' in the screen.
 
