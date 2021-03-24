@@ -44,10 +44,16 @@ This is an example code that intercepts a keyboard interrupt and places the last
 ```Assembly
     include fortuna1.z80     ; contains hardware definitions
 
+    ;
+    ; INITIALIZATION
+    ;
     im  0                    ; activate interrupts
     ei
     jp  skip_interrupt_routine
 
+    ;
+    ; KEYBOARD HANDLING ROUTINE
+    ;
     org INTERRUPT_ROUTINE    ; interrupt routine in 0x8
     di                       ; disable interrupts
     in  a, (TERMINAL)        ; place last pressed key in `A`
@@ -55,6 +61,9 @@ This is an example code that intercepts a keyboard interrupt and places the last
     ei                       ; re-enable interrupts
     reti
 
+    ; 
+    ; REGULAR CODE
+    ; 
 skip_interrupt_routine:
     ; rest of the code...
 ```
