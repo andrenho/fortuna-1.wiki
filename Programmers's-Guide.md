@@ -83,16 +83,16 @@ Example reading data from SD block `0xAE0012` to memory location `0xABCD`. We'll
 ```Assembly
     include fortuna1.z80     ; contains hardware definitions
 
-    ld  bc, 0x0012      ; SD block
+    ld  bc, 0x0012        ; SD block (0xAE0012)
     ld  (0xf000), bc
-    ld  bc, 0x00ae      ; SD block
+    ld  bc, 0x00ae
     ld  (0xf002), bc
 
-    ld  bc, 0xabcd      ; RAM destination
+    ld  bc, 0xabcd        ; RAM destination (0xABCD)
     ld  (0xf004), bc
 
-    ld  a, 0xf0
-    out (SD_READ_HIGH), a
+    ld  a, 0xf0           ; read from disk 
+    out (SD_READ_HIGH), a 
     ld  a, 0x0
     out (SD_READ_LOW), a
 ```
