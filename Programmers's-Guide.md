@@ -70,4 +70,10 @@ skip_interrupt_routine:
 
 ## SD card I/O
 
-To be written.
+The SD card is accessed always one 512-byte block each time. The block is copied directly to the RAM by the address indicated by the user.
+
+To read or write a block on the SD card, the following procedure must be followed:
+
+1. Place in a contiguous RAM location `X` the block number of the SDCard (4 bytes) followed by the RAM destination/origin of the data to be copied.
+2. Execute an I/O output on port `SD_READ_HIGH`/`SD_WRITE_HIGH` passing the high byte of the address location `X`.
+3. Execute an I/O output on port `SD_READ_LOW`/`SD_WRITE_LOW` passing the low byte of the address location `X`. The read/write will happen at this moment.
