@@ -77,3 +77,24 @@ To read or write a block on the SD card, the following procedure must be followe
 1. Place in a contiguous RAM location `X` the block number of the SDCard (4 bytes) followed by the RAM destination/origin of the data to be copied.
 2. Execute an I/O output on port `SD_READ_HIGH`/`SD_WRITE_HIGH` passing the high byte of the address location `X`.
 3. Execute an I/O output on port `SD_READ_LOW`/`SD_WRITE_LOW` passing the low byte of the address location `X`. The read/write will happen at this moment.
+
+Example reading data from SD block `0xAE0012` to memory location `0xABCD`. We'll use address location `0xF000` to store the parameters.
+ 
+```Assembly
+    include fortuna1.z80     ; contains hardware definitions
+
+    ld  bc, 0x0012      ; SD block
+    ld  (0xf000), bc
+    ld  bc, 0x00ae      ; SD block
+    ld  (0xf002), bc
+
+    ld  bc, 0xabcd      ; RAM destination
+    ld  (0xf004), bc
+
+    ld  a, 0xf0
+    out (SD_READ_HIGH), a
+    ld  a, 0x0
+    out (SD_READ_LOW), a
+```
+
+Writing to the SD card is similar, just use `SD_WRITE` instead of `SD_READ`.
