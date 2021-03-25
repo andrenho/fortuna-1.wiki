@@ -81,17 +81,17 @@ To read or write a block on the SD card, the following procedure must be followe
 Example reading data from SD block `0xAE0012` to memory location `0xABCD`. We'll use address location `0xF000` to store the parameters.
  
 ```Assembly
-    include fortuna1.z80     ; contains hardware definitions
+    include fortuna1.z80      ; contains hardware definitions
 
-    ld  bc, 0x0012        ; SD block (0xAE0012)
+    ld  bc, 0x0012            ; SD block (0xAE0012)
     ld  (0xf000), bc
     ld  bc, 0x00ae
     ld  (0xf002), bc
 
-    ld  bc, 0xabcd        ; RAM destination (0xABCD)
+    ld  bc, 0xabcd            ; RAM destination (0xABCD)
     ld  (0xf004), bc
 
-    ld  a, 0xf0           ; read from disk 
+    ld  a, 0xf0               ; read from disk 
     out (SD_READ_HIGH), a 
     ld  a, 0x0
     out (SD_READ_LOW), a
