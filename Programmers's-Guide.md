@@ -34,9 +34,7 @@ Device numbers are used to execute IN/OUT instructions from Z80. The device list
 
 ## Startup
 
-At startup, the computer will load 420 bytes from the SDCard (starting at position `0x5a`) and place them at position `0x0` of RAM.
-
-The boot location follows the FAT32 convention.
+At startup, the computer will load the first 512 bytes from the SDCard and place them at position `0x0` of RAM.
 
 ## Interrupts
 
@@ -105,7 +103,6 @@ The status of the last SD Card operation can be read from register `SD_STATUS` (
 |`1`| Last operation was initialization|
 |`2`| Last operation was read|
 |`3`| Last operation was write|
-|`4`| Boot sector present on card|
 
 ## SD card I/O
 
