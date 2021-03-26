@@ -128,7 +128,8 @@ Example reading data from SD block `0xAE0012` to memory location `0xABCD`. We'll
     ld  bc, 0xABCD            ; set ram destination
     ld  (SD_RAM), bc
     
-    out (SD_CARD), SD_READ    ; execute the read
+    ld  a, SD_READ
+    out (SD_CARD), a          ; execute the read
 ```
 
 Writing to the SD card is similar, just use `SD_WRITE` instead of `SD_READ`.
