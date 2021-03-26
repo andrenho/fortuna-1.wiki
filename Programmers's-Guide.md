@@ -36,7 +36,7 @@ Device numbers are used to execute IN/OUT instructions from Z80. The device list
 
 At startup, the computer will load 420 bytes from the SDCard (starting at position `0x5a`) and place them at position `0x0` of RAM.
 
-This follows the FAT32 convention.
+The boot location follows the FAT32 convention.
 
 ## Interrupts
 
