@@ -13,17 +13,17 @@ Fortuna-1 has the following memory map:
 
 |Start  |End     |Description|
 |-------|--------|-----------|
-|`0x0`  |`0x1AF` |Bootloader (after boot can be reused as RAM)
-|`0x1B0`|`0x1FF` |Device registers (see below)|
-|`0x200`|`0xFFFF`|RAM - free for use|
+|`0x0`  |`0x1FF` |Bootloader (after boot can be reused as RAM)
+|`0x200`|`0x2FF` |Device registers (see below)|
+|`0x300`|`0xFFFF`|RAM - free for use|
 
 The devices registers are:
 
 |Register|Address|Size|Description|
 |--------|-------|----|-----------|
-|`SD_BLOCK`|`0x1B0` | 4  | SD Block to read/write |
-|`SD_RAM`  |`0x1B4` | 2  | Address location for SD to read from / write to
-|`SD_STATUS`|`0x1B5` | 1  | SD Card status |
+|`SD_BLOCK`|`0x200` | 4  | SD Block to read/write |
+|`SD_RAM`  |`0x204` | 2  | Address location for SD to read from / write to
+|`SD_STATUS`|`0x205` | 1  | SD Card status |
 
 Device numbers are used to execute IN/OUT instructions from Z80. The device list is:
 
