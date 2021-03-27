@@ -28,6 +28,12 @@ The messages have the following format:
 
 ![Controller protocol](./images/protocol_ctrl.jpg)
 
+A list of message types and other definitions can be found at [libf1comm/defines.hh](https://github.com/andrenho/fortuna-1/blob/master/common/libf1comm/defines.hh).
+
+When the CPU is in a state of **debug running**, it will still accept commands. Events need to be checked periodically to verify if a character was printed on the screen, if a breakpoint was reached, or if the user stopped the execution.
+
+![Running diagram](./diagrams/run.png)
+
 The same serial interface can be used to interact manually with the controller via a terminal. If the controller receives any starting byte which is a valid character (that is, `< 0x7f`), it will interact with the user via the terminal until the end of the command.
 
 ## Communication between Controlller and DMA (via SPI)
