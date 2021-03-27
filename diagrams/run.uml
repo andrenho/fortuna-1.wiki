@@ -1,0 +1,44 @@
+@startuml
+
+libfortuna1 -> controller: step()
+activate controller #DarkSalmon
+controller --> libfortuna1: OK
+deactivate controller
+
+|||
+libfortuna1 -> controller: run()
+activate controller #DarkSalmon
+controller --> libfortuna1: OK
+libfortuna1 -> controller: events()
+controller --> libfortuna1: NO_EVENTS
+libfortuna1 -> controller: keypress('a')
+controller --> libfortuna1: OK
+libfortuna1 -> controller: events()
+controller --> libfortuna1: PRINT_CHAR 'a'
+libfortuna1 -> controller: events()
+controller --> libfortuna1: STOPPED
+deactivate controller
+
+|||
+libfortuna1 -> controller: run()
+activate controller #DarkSalmon
+controller --> libfortuna1: OK
+libfortuna1 -> controller: events()
+controller --> libfortuna1: NO_EVENTS
+libfortuna1 -> controller: events()
+controller --> libfortuna1: BREAKPOINT_REACHED
+deactivate controller
+
+|||
+libfortuna1 -> controller: next()
+activate controller #DarkSalmon
+controller --> libfortuna1: OK
+libfortuna1 -> controller: events()
+controller --> libfortuna1: NO_EVENTS
+libfortuna1 -> controller: events()
+controller --> libfortuna1: PRINT_CHAR 'a'
+libfortuna1 -> controller: events()
+controller --> libfortuna1: STOPPED
+deactivate controller
+
+@enduml
